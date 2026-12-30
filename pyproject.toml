@@ -1,0 +1,9 @@
+[project]
+name = "wwwad-gpjt-dev"
+version = "1"
+description = "The pages of wwwad.gpjt.dev, each a Markdown file served as HTML"
+requires-python = ">=3.11"
+dependencies = ["flask", "markdown", "gunicorn"]
+
+[dependency-groups]
+dev = ["pytest"]

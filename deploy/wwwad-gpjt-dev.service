@@ -1,0 +1,30 @@
+# The pages of wwwad.gpjt.dev as a systemd service. Install as
+# /etc/systemd/system/wwwad-gpjt-dev.service, then:
+#
+#   systemctl daemon-reload
+#   systemctl enable --now wwwad-gpjt-dev
+#
+# See README.md, "Putting it on a machine".
+
+[Unit]
+Description=World-wide WAD: the pages of wwwad.gpjt.dev
+After=network.target
+
+[Service]
+User=wwwad
+Group=wwwad
+WorkingDirectory=/opt/wwwad.gpjt.dev
+# It listens on 127.0.0.1 only: nginx on this machine is the way in. One worker is plenty for
+# a few pages of text, and --access-logfile is left out, so this service logs no requests.
+ExecStart=/opt/wwwad.gpjt.dev/.venv/bin/gunicorn --bind 127.0.0.1:8790 --workers 1 app:app
+Restart=on-failure
+RestartSec=2
+
+# It needs to read its own files and nothing else.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
